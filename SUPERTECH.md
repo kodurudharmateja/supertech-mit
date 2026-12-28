@@ -45,12 +45,80 @@ The compiled page is in `appinventor/webruntime/dist`. To change it, install
 [Gambit Scheme](https://gambitscheme.org/) 4.9.7 and run `ant` in
 `appinventor/webruntime`.
 
-## Run it
+## Run it on Windows
 
-`supertech.zip` leaves out `appinventor/lib/robolectric`, which only the automated tests
-use. To run the tests, also unzip `supertech-tests.zip` into the same place.
+After the installs, allow about 30 minutes for the first setup.
 
-You need a Java 11 JDK, Apache Ant 1.10 and PostgreSQL.
+### 1. Install these first
+
+- Git
+- Java JDK 17 (the JDK, not the JRE). Set `JAVA_HOME` to its folder.
+- Apache Ant 1.10. Add its `bin` folder to PATH.
+- PostgreSQL 18, in its default folder and on its default port, 5432. Remember the
+  password you choose during the install.
+
+Open a new PowerShell window and check that each of these prints a version or a folder:
+
+```powershell
+git --version
+ant -version
+echo $env:JAVA_HOME
+```
+
+### 2. Download the code
+
+```powershell
+git clone -c core.longpaths=true https://github.com/kodurudharmateja/supertech-mit C:\supertech
+```
+
+### 3. Create the database (once)
+
+Each command asks for your PostgreSQL password. If you installed another version, change
+`18` in the path.
+
+```powershell
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -c "CREATE USER appinventor PASSWORD 'appinventor'"
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -c "CREATE DATABASE appinventor_db OWNER appinventor"
+```
+
+### 4. Build (once)
+
+```powershell
+cd C:\supertech\appinventor
+ant MakeAuthKey
+ant noplay
+```
+
+The last command takes about 5 to 10 minutes and must end with `BUILD SUCCESSFUL`.
+
+### 5. Start
+
+```powershell
+cd C:\supertech
+powershell -ExecutionPolicy Bypass -File run-supertech.ps1
+```
+
+Wait for "Supertech is running", then open http://127.0.0.1:8889 and choose
+**Continue Without An Account**.
+
+"Test in Web" (in the Connect menu) opens in a pop-up window, so allow pop-ups for this page.
+
+### 6. Stop
+
+```powershell
+powershell -ExecutionPolicy Bypass -File run-supertech.ps1 -Stop
+```
+
+### If something goes wrong
+
+- **"Port ... is already in use"**: another program uses that port. Close it and start again.
+- **"Could not open the appinventor_db database"**: PostgreSQL isn't running, or step 3 didn't finish.
+- **"Not built yet"**: step 4 didn't finish.
+- **The editor did not answer**: look at the logs in `C:\supertech\appinventor\build\supertech-logs`.
+
+## Run it on Linux or macOS
+
+You need a Java 11 or 17 JDK, Apache Ant 1.10 and PostgreSQL.
 
 1. Create the database (once):
 
@@ -88,6 +156,8 @@ You need a Java 11 JDK, Apache Ant 1.10 and PostgreSQL.
 Supertech uses the same ports and the same database name as a local copy of MIT App
 Inventor. Stop the other copy before you start this one. To keep their projects apart,
 create a second database and set its name in `jettybase/appinventor.ini.sample` (`jdbc.url`).
+
+## Before you put it on a public server
 
 The database password and the secrets in `jettybase/appinventor.ini.sample` are
 development defaults. Change them before putting this on a public server. Also review

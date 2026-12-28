@@ -1,3 +1,8 @@
+# Supertech
+
+Supertech is based on MIT App Inventor. To set it up and run it, follow
+[SUPERTECH.md](SUPERTECH.md). The rest of this page is the original MIT App Inventor readme.
+
 # Welcome to MIT App Inventor
 
 ## Introduction
