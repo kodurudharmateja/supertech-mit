@@ -116,7 +116,7 @@
     }
     .st-logo {
       display: block;
-      width: 270px;
+      width: 220px;
       max-width: 100%;
       margin: 0 auto 8px;
     }
@@ -178,7 +178,7 @@
   </head>
 <body>
 <main class="st-card">
-  <img class="st-logo" src="/static/images/supertech-logo.svg" alt="Supertech">
+  <img class="st-logo" src="/static/images/superteacher-logo.png" alt="SuperTeacher">
   <center>
     <h1>${pleaselogin}</h1>
   </center>

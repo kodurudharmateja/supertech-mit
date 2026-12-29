@@ -4,7 +4,7 @@
 * http://www.apache.org/licenses/LICENSE-2.0
 */
 
-@def logo-image                         url('static/images/supertech-logo-dark.svg');
+@def logo-image                         url('static/images/superteacher-logo-wide-dark.png');
 @def background-image                   url('static/images/squairy_dark.jpg');
 /* Greens */
 @def selected-color                     #3558c8;
