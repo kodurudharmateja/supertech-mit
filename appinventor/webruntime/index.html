@@ -386,16 +386,78 @@ function checkSupported(code) {
   (syntax-rules ()
     ((_ disjunct ...)
      (process-or-delayed (lambda () disjunct) ...))))
+;;; Components written in JavaScript (web/core.js) and what they need from the runtime.
+;;; Dictionaries become JavaScript Maps on the way to a component, and back again.
+(define *web* (make "$Bridge" "root"))
+(define (->host value)
+  (cond ((and (number? value) (exact? value) (not (integer? value))) (exact->inexact value))
+        ((yail-list? value) (map ->host (cdr value)))
+        ((yail-dictionary? value)
+         (invoke-method *web* "makeDict"
+                        (list (map ->host (map car (dict-pairs value)))
+                              (map ->host (map cdr (dict-pairs value))))))
+        (else value)))
+(define (sanitize-component-data data)
+  (cond ((string? data) data)
+        ((yail-dictionary? data) data)
+        ((yail-list? data) data)
+        ((vector? data) (cons '*list* (map sanitize-component-data (vector->list data))))
+        ((or (pair? data) (null? data)) (cons '*list* (map sanitize-component-data data)))
+        ((component? data)
+         (let ((pairs (invoke-method *web* "dictPairs" (list data))))
+           (if (vector? pairs)
+               (make-dict (map (lambda (p)
+                                 (cons (sanitize-component-data (vector-ref p 0))
+                                       (sanitize-component-data (vector-ref p 1))))
+                               (vector->list pairs)))
+               data)))
+        (else (sanitize-atomic data))))
+(define (component-eq? a b)
+  (and (component? a) (component? b) (invoke-method *web* "same" (list a b))))
+(define yail-atomic-equal?
+  (let ((atomic-equal? yail-atomic-equal?))
+    (lambda (a b) (or (atomic-equal? a b) (component-eq? a b)))))
+(define (web-call name . args) (sanitize-component-data (invoke-method *web* name args)))
+(define (open-another-screen name) (web-call "openScreen" (coerce-to-string name) "") *the-null-value*)
+(define (open-another-screen-with-start-value name value)
+  (web-call "openScreen" (coerce-to-string name) value) *the-null-value*)
+(define (close-screen) (web-call "closeScreen" "") *the-null-value*)
+(define (close-screen-with-value value) (web-call "closeScreen" value) *the-null-value*)
+(define (close-screen-with-plain-text text) (web-call "closeScreen" text) *the-null-value*)
+(define (close-application) (web-call "closeApplication") *the-null-value*)
+(define (get-start-value) (web-call "startValue"))
+(define (get-plain-start-text) (web-call "startText"))
+;; The editor sends the names as text.
+(define (name->symbol name) (if (string? name) (string->symbol name) name))
+(define rename-component
+  (let ((rename rename-component))
+    (lambda (old-name new-name) (rename (name->symbol old-name) (name->symbol new-name)))))
+(define remove-component
+  (let ((remove remove-component)) (lambda (name) (remove (name->symbol name)))))
+;; An option from a drop-down block is passed on as its plain value.
+(define-syntax protect-enum
+  (syntax-rules ()
+    ((_ enum-value plain-value) plain-value)))
 </script>
 <script>
 let runtimeExtras = document.getElementById('runtimeExtra').innerText.trim();
 function initRuntime() {
+  Web.install();
   evalScheme(runtimeExtras);
   if (window.opener) {
     window.opener.postMessage({type: "ready"}, EDITOR_ORIGIN);
   }
 }
     </script>
+    <link rel="stylesheet" href="web/leaflet/leaflet.css">
+    <link rel="stylesheet" href="web/components.css">
+    <script src="web/leaflet/leaflet.js"></script>
+    <script src="web/component-info.js"></script>
+    <script src="web/core.js"></script>
+    <script src="web/ui.js"></script>
+    <script src="web/drawing.js"></script>
+    <script src="web/services.js"></script>
+    <script src="web/maps-charts.js"></script>
     <script src="dist/webemu/webemu.nocache.js" type="text/javascript"></script>
     <style>
       @font-face {
@@ -404,6 +466,23 @@ function initRuntime() {
       }
       html, body { font-family: Roboto, Helvetica, Arial, sans-serif; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; font-size: 14pt; }
       button { font-family: Roboto, Helvetica, Arial, sans-serif; font-size: 14pt; padding: 4px 8px; }
+      /* The phone drawn around the app. It stays centered because dialogs center on the window. */
+      :root { --phone-height: min(100vh - 24px, 800px); --phone-width: min(100vw - 24px, var(--phone-height) * 0.52); }
+      body { display: flex; align-items: center; justify-content: center; background: #e5e7eb; }
+      .phone-frame { position: relative; box-sizing: border-box; flex: none; height: var(--phone-height); width: var(--phone-width); padding: 10px; border-radius: 44px; background: #0b0b0d; box-shadow: inset 0 0 0 2px #3f3f46, 0 12px 32px rgba(0, 0, 0, 0.35); }
+      .phone-frame::before, .phone-frame::after { content: ""; position: absolute; right: -3px; width: 3px; border-radius: 0 2px 2px 0; background: #27272a; }
+      .phone-frame::before { top: 18%; height: 12%; }
+      .phone-frame::after { top: 34%; height: 7%; }
+      .phone-screen { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 34px; background: #fff; }
+      .phone-status { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 20px; box-sizing: border-box; background: #000; color: #fff; font-size: 13px; }
+      .phone-status::after { content: ""; position: absolute; left: 50%; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #27272a; }
+      .phone-battery { width: 20px; height: 10px; box-sizing: border-box; border: 1px solid #fff; border-radius: 3px; padding: 1px; }
+      .phone-battery::before { content: ""; display: block; width: 80%; height: 100%; border-radius: 1px; background: #fff; }
+      /* The transform keeps the title bar, which has a fixed position, inside the phone. */
+      .phone-app { position: relative; flex: 1; min-height: 0; overflow: hidden; transform: translateZ(0); }
+      /* Dialogs and toasts are added to the body, outside the frame. */
+      body>div:not(.phone-frame) { left: 50% !important; transform: translateX(-50%); min-width: 0; max-width: calc(var(--phone-width) - 40px); box-sizing: border-box; }
+      body>div:not(.phone-frame)>.LinearLayout { flex-direction: column; align-items: stretch; overflow-wrap: anywhere; }
       #activity { display: flex; width: 100%; height: 100%; }
       #activity>div { width: 100%; height: 100%; }
       .fillViewport { width: 100%; height: 100%; position: relative; }
@@ -425,9 +504,9 @@ function initRuntime() {
       .vertical.top { justify-content: flex-start; }
       .vertical.center_vertical { justify-content: center; }
       .vertical.bottom { justify-content: flex-end; }
-      #unsupported { display: none; position: fixed; inset: 0; z-index: 10; padding: 24px; background: #fff; color: #1f2937; font-size: 12pt; line-height: 1.5; }
+      #unsupported { display: none; position: absolute; overflow-y: auto; inset: 0; z-index: 10; padding: 24px; background: #fff; color: #1f2937; font-size: 12pt; line-height: 1.5; }
       #unsupported h2 { margin: 0 0 12px; font-size: 16pt; }
-      #runtime-error { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; padding: 12px; border-radius: 8px; background: #b3261e; color: #fff; font-size: 11pt; }
+      #runtime-error { display: none; position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px; border-radius: 8px; background: #b3261e; color: #fff; font-size: 11pt; }
       .ListView {
         display: block;
         height: 300px;         
@@ -447,12 +526,30 @@ function initRuntime() {
     </style>
   </head>
   <body>
-    <div id="activity"></div>
-    <div id="runtime-error" role="alert"></div>
-    <div id="unsupported" role="alert">
-      <h2>Test in Web can't run this app yet</h2>
-      <p>It doesn't support: <b id="unsupported-list"></b></p>
-      <p>Remove these from the screen, or build the app for Android to test it on a phone.</p>
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-status" aria-hidden="true">
+          <span id="phone-time"></span>
+          <span class="phone-battery"></span>
+        </div>
+        <div class="phone-app">
+          <div id="activity"></div>
+          <div id="runtime-error" role="alert"></div>
+          <div id="unsupported" role="alert">
+            <h2>Test in Web can't run this app yet</h2>
+            <p>It doesn't support: <b id="unsupported-list"></b></p>
+            <p>Remove these from the screen, or build the app for Android to test it on a phone.</p>
+          </div>
+        </div>
+      </div>
     </div>
+    <script>
+      function updatePhoneTime() {
+        document.getElementById('phone-time').textContent =
+            new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+      }
+      updatePhoneTime();
+      setInterval(updatePhoneTime, 5000);
+    </script>
   </body>
 </html>

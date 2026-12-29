@@ -34,14 +34,28 @@ by Jessica Luu and Evan Patton
 MIT has not merged. Supertech adds the code that runs the blocks: `yail-host.scm`,
 `yail-core.scm` (taken from the Android `runtime.scm`) and most of `index.html`.
 
-It can run these components: Button, ChatBot, CheckBox, Clock, Image, ImageBot, Label,
-ListPicker, ListView, Notifier, PasswordTextBox, Player, Sound, SpeechRecognizer,
-TextToSpeech and TextBox. Some of their properties are missing.
+Nearly all components are written in JavaScript, in `appinventor/webruntime/web`. `core.js`
+has the base classes, and `component-info.js` lists every component's properties and methods.
+After changing an Android component, run `ant noplay` and then
+`node web/make-component-info.js` in `appinventor/webruntime` to update that list.
 
-It cannot yet run other components (including layouts, Canvas and sensors), apps with
-several screens, matrix blocks or extensions.
+Every built-in component can be on the screen, but these do not do their real work in a browser:
 
-The compiled page is in `appinventor/webruntime/dist`. To change it, install
+- Bluetooth, NFC, Serial, LEGO, Pedometer, PhoneStatus and the internal components (such as
+  GameClient, Voting and Twitter) only keep their properties. Their methods show a notice.
+- Light, temperature, humidity, pressure, magnetic and proximity sensors report that they are
+  not available.
+- CloudDB and FirebaseDB keep their data in the browser, not online.
+- Spreadsheet can only read sheets that anyone with the link can see.
+- Texting shows the message but does not send it. Contact pickers ask for an example contact.
+- Translator needs a key, and WebViewer cannot show websites that forbid being embedded.
+
+It cannot run extensions or matrix blocks.
+
+The Web component goes through `/_proxy` in `WebEmulatorServer.java`, because browsers block
+most websites for scripts. Only the Test in Web page itself can use it.
+
+The compiled block runtime is in `appinventor/webruntime/dist`. To change it, install
 [Gambit Scheme](https://gambitscheme.org/) 4.9.7 and run `ant` in
 `appinventor/webruntime`.
 
