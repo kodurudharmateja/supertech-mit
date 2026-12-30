@@ -1,0 +1,20 @@
+{
+  "name": "applab-aimodel",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "esbuild engine.js --bundle --minify --format=iife --global-name=AIModel --target=chrome80 --legal-comments=linked --outfile=../assets/aimodel.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "@tensorflow-models/posenet": "2.2.2",
+    "@tensorflow/tfjs-backend-cpu": "3.21.0",
+    "@tensorflow/tfjs-backend-webgl": "3.21.0",
+    "@tensorflow/tfjs-converter": "3.21.0",
+    "@tensorflow/tfjs-core": "3.21.0",
+    "@tensorflow/tfjs-layers": "3.21.0",
+    "fflate": "0.8.4"
+  }
+}

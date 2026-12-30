@@ -314,7 +314,10 @@ public final class ErrorMessages {
   // ListView Errors
   public static final int ERROR_LISTVIEW_INDEX_OUT_OF_BOUNDS = 4601;
 
-  // Start the next group of errors at 4700
+  // TrainedModel Errors
+  public static final int ERROR_TRAINEDMODEL_FAILED = 4701;
+
+  // Start the next group of errors at 4800
 
   // Mapping of error numbers to error message format strings.
   private static final Map<Integer, String> errorMessages;
@@ -766,6 +769,9 @@ public final class ErrorMessages {
     // ListView Errors
     errorMessages.put(ERROR_LISTVIEW_INDEX_OUT_OF_BOUNDS,
         "The index %d is out of bounds for the list view.");
+
+    // TrainedModel Errors
+    errorMessages.put(ERROR_TRAINEDMODEL_FAILED, "%s");
   }
 
   private ErrorMessages() {

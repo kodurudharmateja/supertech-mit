@@ -489,6 +489,13 @@ public interface DarkModeImagesNeo extends ImagesNeo {
   ImageResource translator();
 
   /**
+   * Designer palette item: TrainedModel.
+   */
+  @Override
+  @Source("darkmode-images/trainedModel.png")
+  ImageResource trainedModel();
+
+  /**
    * Designer pallette item: ChatBot Component
    * Material icon: forum
    */

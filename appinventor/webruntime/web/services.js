@@ -1024,3 +1024,73 @@ Web.define('AnomalyDetection', class extends WebComponent {
     return xList.map((x, i) => [Number(x), Number(yList[i])]).filter((pair, i) => i !== at);
   }
 });
+
+/** Uses a model that was trained in AI Studio. The engine is in lib/aimodel. */
+Web.define('TrainedModel', class extends WebComponent {
+  $changed(name, file) {
+    if (name !== 'Model') return;
+    this.$values.ModelType = '';
+    this.$values.ClassNames = [];
+    const model = this.$model = file ? this.$load(file) : null;
+    if (!model) return;
+    model.then(({mode, labels}) => {
+      if (model !== this.$model) return;  // Another model was chosen in the meantime.
+      this.$values.ModelType = mode;
+      this.$values.ClassNames = labels;
+      this.$fire('ModelReady');
+    }, (e) => {
+      if (model === this.$model) this.$fail('Model', e);
+    });
+  }
+  async $load(file) {
+    // The first model can load before the screen is complete.
+    while (!this.$ready) await new Promise((done) => setTimeout(done, 20));
+    const engine = await aiModelEngine();
+    return engine.open(await readAsset(file), async (name) => {
+      const response = await fetch(`aimodel/${name}`);
+      if (!response.ok) throw new Error('A part of AppLab is missing: ' + name);
+      return response.arrayBuffer();
+    });
+  }
+  ClassifyPicture(picture) { this.$classify('ClassifyPicture', picture, false); }
+  ClassifySound(sound) { this.$classify('ClassifySound', sound, true); }
+  async $classify(method, file, sound) {
+    try {
+      if (!this.$model) throw new Error('Choose a model in the Model property first.');
+      const [model, bytes] = await Promise.all([this.$model, readAsset(file)]);
+      const engine = await aiModelEngine();
+      engine.checkInput(model, sound);
+      const scores = engine.percentages(await model.classify(new Blob([bytes])));
+      const best = scores.indexOf(Math.max(...scores));
+      this.$fire('GotClassification', file, model.labels[best], scores[best],
+          new Map(model.labels.map((label, i) => [label, scores[i]])));
+    } catch (e) {
+      this.$fail(method, e);
+    }
+  }
+  $fail(method, error) {
+    if (Web.components.has(this)) Web.error(this, method, 4701, error.message);
+  }
+});
+
+let aiModelScript;
+/** Loads the engine when the first model needs it, because it is large. */
+function aiModelEngine() {
+  return aiModelScript ??= new Promise((done, fail) => {
+    const script = document.createElement('script');
+    script.src = 'aimodel/aimodel.js';
+    script.onload = () => done(window.AIModel);
+    script.onerror = () => {
+      aiModelScript = undefined;
+      fail(new Error('A part of AppLab is missing: aimodel.js'));
+    };
+    document.head.append(script);
+  });
+}
+
+async function readAsset(name) {
+  const url = Web.asset(name);
+  const response = url && await fetch(url).catch(() => null);
+  if (!response?.ok) throw new Error('The file could not be found.');
+  return response.arrayBuffer();
+}

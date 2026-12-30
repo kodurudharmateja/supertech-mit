@@ -662,6 +662,12 @@ public interface Images extends Resources {
   ImageResource translator();
 
   /**
+   * Designer palette item: TrainedModel.
+   */
+  @Source("com/google/appinventor/images/trainedModel.png")
+  ImageResource trainedModel();
+
+  /**
    * Designer pallette item: ChatBot Component
    */
   @Source("com/google/appinventor/images/chatbot.png")

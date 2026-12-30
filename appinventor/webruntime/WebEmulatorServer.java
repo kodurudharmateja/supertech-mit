@@ -45,6 +45,9 @@ public class WebEmulatorServer {
   private static final List<String> SERVED = List.of("index.html", "protobuf-7.5.3.min.js",
       "chat.proto.js", "image.proto.js", "dist", "img", "war/static", "web");
 
+  /** The model engine of the TrainedModel component, which Android apps use too. */
+  private static final String AIMODEL = "/aimodel/";
+
   /** Headers that Java sets itself, or that belong to this server only. */
   private static final Set<String> SKIPPED = Set.of("host", "connection", "content-length",
       "expect", "upgrade", "transfer-encoding", "accept-encoding", "origin", "referer");
@@ -159,6 +162,12 @@ public class WebEmulatorServer {
   }
 
   private static Path resolve(Path root, String requestPath) {
+    if (requestPath.startsWith(AIMODEL)) {
+      Path file = root.resolveSibling("lib").resolve("aimodel").resolve("assets");
+      String name = requestPath.substring(AIMODEL.length());
+      return name.matches("[a-z-]+\\.(js|json|bin)") && Files.isRegularFile(file.resolve(name))
+          ? file.resolve(name) : null;
+    }
     String relative = requestPath.equals("/") ? "index.html" : requestPath.substring(1);
     try {
       Path file = root.resolve(relative).normalize();

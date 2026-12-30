@@ -15,6 +15,8 @@ AppLab is not affiliated with or endorsed by MIT.
 - The colors of the editor.
 - The About box, which now credits MIT App Inventor.
 - "Test in Web (BETA)" in the Connect menu is switched on and has a page behind it.
+- A new component, TrainedModel, runs models from AI Studio.
+- SoundRecorder records in AAC instead of AMR, so that TrainedModel can use the sound.
 
 The copyright headers, license files and the "Invented with MIT App Inventor"
 credit in the About screen of built apps are unchanged.
@@ -58,6 +60,25 @@ most websites for scripts. Only the Test in Web page itself can use it.
 The compiled block runtime is in `appinventor/webruntime/dist`. To change it, install
 [Gambit Scheme](https://gambitscheme.org/) 4.9.7 and run `ant` in
 `appinventor/webruntime`.
+
+## Models from AI Studio
+
+The TrainedModel component (in the Experimental drawer) uses a model that was trained in
+[AI Studio](https://ailab.superteacher.in/):
+
+1. In AI Studio, train an Image, Audio or Pose project and choose Export Model.
+2. In AppLab, add a TrainedModel to the screen. Upload the ZIP file and choose it as the Model.
+3. Call `ClassifyPicture` or `ClassifySound`. The `GotClassification` event gives the class
+   name and how sure the model is, from 0 to 100.
+
+It works in Test in Web and in built apps, and needs no internet in built apps. It adds about
+12 MB to an app. The Companion app from the Play Store does not know this component.
+
+The code that runs the model is in `appinventor/lib/aimodel/src`, and its result in
+`appinventor/lib/aimodel/assets`. After changing `engine.js`, run `npm ci` and `npm run build`
+in `src`. An exported model has only the last layer, which the student trained. The layers before
+it are Google's MobileNet, Speech Commands and PoseNet, which are in the `assets` folder too
+(Apache License, Version 2.0).
 
 ## Run it on Windows
 

@@ -646,7 +646,9 @@ public class YaVersion {
   // - BLOCKS_LANGUAGE_VERSION was incremented to 40.
   // For YOUNG_ANDROID_VERSION 240:
   // - BLOCKS_LANGUAGE_VERSION was incremented to 41.
-  public static final int YOUNG_ANDROID_VERSION = 240;
+  // For YOUNG_ANDROID_VERSION 241:
+  // - TRAINEDMODEL_COMPONENT_VERSION was introduced.
+  public static final int YOUNG_ANDROID_VERSION = 241;
 
   // ............................... Blocks Language Version Number ...............................
 
@@ -1671,6 +1673,10 @@ public class YaVersion {
   // - Added the UpdateDone event
   //   to control its use
   public static final int CLOUDDB_COMPONENT_VERSION = 2;
+
+  // For TRAINEDMODEL_COMPONENT_VERSION 1:
+  // - Initial implementation
+  public static final int TRAINEDMODEL_COMPONENT_VERSION = 1;
 
   // For TRENDLINE_COMPONENT_VERSION 1:
   // - Initial implementation

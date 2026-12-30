@@ -3502,6 +3502,11 @@ Blockly.Versioning.AllUpgradeMaps =
 
   }, // End TinyWebDB upgraders
 
+  "TrainedModel": {
+    // This is the initial version. Placeholder for future upgrades
+    1: "noUpgrade"
+  }, // End TrainedModel upgraders
+
   "Twitter": {
 
     // AI1: Change IsLoggedIn handlers to IsAuthorized. They are close enough

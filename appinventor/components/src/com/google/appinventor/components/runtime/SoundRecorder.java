@@ -83,7 +83,11 @@ public final class SoundRecorder extends AndroidNonvisibleComponent
       recorder = new MediaRecorder();
       recorder.setAudioSource(MediaRecorder.AudioSource.MIC);
       recorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
-      recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+      // AAC, because the TrainedModel component cannot read AMR sound, and AMR also leaves out the
+      // high tones that a trained model listens to.
+      recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+      recorder.setAudioSamplingRate(44100);
+      recorder.setAudioEncodingBitRate(96000);
       Log.i(TAG, "Setting output file to " + file);
       recorder.setOutputFile(file);
       Log.i(TAG, "preparing");

@@ -11,6 +11,7 @@ Table of Contents:
 * [ChatBot](#ChatBot)
 * [FirebaseDB](#FirebaseDB)
 * [ImageBot](#ImageBot)
+* [TrainedModel](#TrainedModel)
 
 ## ChatBot  {#ChatBot}
 
@@ -240,3 +241,58 @@ The ImageBot is a non-visible component that uses DALL-E 2 to create and edit im
 : Edit the imageSource using the given description. The editable area of the image should be
  indicated by the maskSource. The sources can be a Canvas, an Image, or a string
  representing the path to a file.
+
+## TrainedModel  {#TrainedModel}
+
+![TrainedModel icon](images/trainedModel.png)
+
+ A non-visible component that uses a model you trained in
+ [AI Studio](https://ailab.superteacher.in/). It tells you which of your classes a picture or a
+ sound belongs to.
+
+ In AI Studio, train an Image, Audio or Pose project and choose Export Model. Upload the ZIP file
+ to your app and select it in the [`Model`](#TrainedModel.Model) property. Then call
+ [`ClassifyPicture`](#TrainedModel.ClassifyPicture) or
+ [`ClassifySound`](#TrainedModel.ClassifySound), and use the answer in the
+ [`GotClassification`](#TrainedModel.GotClassification) event.
+
+ The model runs on the phone. It needs no internet, and pictures and sounds are not sent anywhere.
+
+
+
+### Properties  {#TrainedModel-Properties}
+
+{:.properties}
+
+{:id="TrainedModel.ClassNames" .list .ro .bo} *ClassNames*
+: The names of the classes that the model can tell apart. The list is empty until the ModelReady event.
+
+{:id="TrainedModel.Model" .text} *Model*
+: The ZIP file that you exported from AI Studio.
+
+{:id="TrainedModel.ModelType" .text .ro .bo} *ModelType*
+: The kind of model: Image, Audio or Pose. It is empty until the ModelReady event.
+
+### Events  {#TrainedModel-Events}
+
+{:.events}
+
+{:id="TrainedModel.GotClassification"} GotClassification(*file*{:.text},*className*{:.text},*confidence*{:.number},*allConfidences*{:.dictionary})
+: The model has an answer for a picture or sound.
+
+{:id="TrainedModel.ModelReady"} ModelReady()
+: The model is loaded. From now on, [`ModelType`](#TrainedModel.ModelType) and
+ [`ClassNames`](#TrainedModel.ClassNames) have their values. You do not have to wait for this
+ event before you classify something.
+
+### Methods  {#TrainedModel-Methods}
+
+{:.methods}
+
+{:id="TrainedModel.ClassifyPicture" class="method"} <i/> ClassifyPicture(*picture*{:.text})
+: Finds the class of a picture, with an Image or Pose model. The answer arrives in the
+ [`GotClassification`](#TrainedModel.GotClassification) event.
+
+{:id="TrainedModel.ClassifySound" class="method"} <i/> ClassifySound(*sound*{:.text})
+: Finds the class of a sound, with an Audio model. Only the first second of the sound is used.
+ The answer arrives in the [`GotClassification`](#TrainedModel.GotClassification) event.

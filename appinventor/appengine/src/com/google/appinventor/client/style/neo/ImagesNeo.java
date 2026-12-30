@@ -488,6 +488,13 @@ public interface ImagesNeo extends Images {
   ImageResource translator();
 
   /**
+   * Designer palette item: TrainedModel.
+   */
+  @Override
+  @Source("images/trainedModel.png")
+  ImageResource trainedModel();
+
+  /**
    * Designer pallette item: ChatBot Component
    * Material icon: forum
    */
