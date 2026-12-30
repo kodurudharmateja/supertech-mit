@@ -26,7 +26,7 @@ public class GalleryEmail {
 
     try {
         Message msg = new MimeMessage(session);
-        msg.setFrom(new InternetAddress(senderEmail, "Supertech Gallery"));
+        msg.setFrom(new InternetAddress(senderEmail, "AppLab Gallery"));
         msg.addRecipient(Message.RecipientType.TO,
          new InternetAddress(receiverEmail, receiverEmail));
         msg.setSubject(title);

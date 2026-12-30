@@ -1,4 +1,4 @@
-// Copyright 2026 Supertech
+// Copyright 2026 AppLab
 // Released under the Apache License, Version 2.0
 // http://www.apache.org/licenses/LICENSE-2.0
 
@@ -672,7 +672,7 @@ Web.define('DataFile', class extends WebComponent {
 Web.fetch = async function(url, {method = 'GET', headers = [], body = null, timeout = 0} = {}) {
   const signal = timeout > 0 ? AbortSignal.timeout(timeout) : undefined;
   if (/^(data|blob):/i.test(url)) return fetch(url, {signal});
-  const send = new Headers({'X-Supertech-Proxy': '1', 'X-Proxy-Url': encodeURI(decodeSafe(url)),
+  const send = new Headers({'X-AppLab-Proxy': '1', 'X-Proxy-Url': encodeURI(decodeSafe(url)),
     'X-Proxy-Method': method});
   send.set('X-Proxy-Headers', btoa(unescape(encodeURIComponent(
       headers.map(([name, value]) => `${name}: ${String(value).replace(/[\r\n]+/g, ' ')}`).join('\n')))));

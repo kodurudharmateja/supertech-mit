@@ -60,7 +60,7 @@ import org.json.JSONException;
  */
 @DesignerComponent(version = YaVersion.TINYDB_COMPONENT_VERSION,
     description = "TinyDB is a non-visible component that stores data for an app. "
-        + "<p> Apps created with Supertech are initialized each time they run: "
+        + "<p> Apps created with AppLab are initialized each time they run: "
         + "If an app sets the value of a variable and the user then quits the app, "
         + "the value of that variable will not be remembered the next time the app is run. "
         + "In contrast, TinyDB is a <em> persistent </em> data store for the app, "

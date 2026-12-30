@@ -77,7 +77,7 @@ import java.io.File;
     designerHelpDescription = "A component that can launch an activity " +
     "using the <code>StartActivity</code> method." +
     "<p>Activities that can be launched include: <ul> \n" +
-    "<li> starting other Supertech apps </li> \n" +
+    "<li> starting other AppLab apps </li> \n" +
     "<li> starting the camera application </li> \n" +
     "<li> performing web search </li> \n" +
     "<li> opening a browser to a specified web page</li> \n" +
@@ -91,7 +91,7 @@ import java.io.File;
     description = "A component that can launch an activity using " +
     "the <code>StartActivity</code> method. \n" +
     "<p>Activities that can be launched include:<ul> " +
-    "<li> Starting another Supertech app. \n To do so, first " +
+    "<li> Starting another AppLab app. \n To do so, first " +
     "     find out the <em>class</em> of the other application by " +
     "     downloading the source code and using a file explorer or unzip " +
     "     utility to find a file named " +

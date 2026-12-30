@@ -1,7 +1,7 @@
-# Starts Supertech next to any other local copy of App Inventor.
+# Starts AppLab next to any other local copy of App Inventor.
 #
-#   powershell -ExecutionPolicy Bypass -File run-supertech.ps1          start
-#   powershell -ExecutionPolicy Bypass -File run-supertech.ps1 -Stop    stop
+#   powershell -ExecutionPolicy Bypass -File run-applab.ps1          start
+#   powershell -ExecutionPolicy Bypass -File run-applab.ps1 -Stop    stop
 #
 # It uses its own ports and its own schema ("supertech") in appinventor_db, so accounts
 # and projects stay separate from the other copy. All servers' logs are in
@@ -15,6 +15,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
+# The "supertech" schema and build folders keep the old product name on purpose: they hold
+# the existing accounts, projects and session key.
+
 $src = Join-Path $PSScriptRoot 'appinventor'
 $opt = Join-Path $src 'build\supertech\appinventor'
 $webapps = Join-Path $opt 'webapps'
@@ -24,7 +27,7 @@ $java = Join-Path $env:JAVA_HOME 'bin\java.exe'
 $javac = Join-Path $env:JAVA_HOME 'bin\javac.exe'
 $ascii = New-Object System.Text.UTF8Encoding($false)
 
-function Stop-Supertech {
+function Stop-AppLab {
   if (-not (Test-Path $pidFile)) { return }
   $entries = Get-Content $pidFile -Raw | ConvertFrom-Json
   foreach ($entry in $entries) {
@@ -38,8 +41,8 @@ function Stop-Supertech {
   Remove-Item $pidFile
 }
 
-Stop-Supertech
-if ($Stop) { Write-Output 'Supertech stopped.'; return }
+Stop-AppLab
+if ($Stop) { Write-Output 'AppLab stopped.'; return }
 
 $war = Join-Path $src 'appengine\build\war'
 $runLib = Join-Path $src 'buildserver\build\run\lib'
@@ -143,7 +146,7 @@ for ($i = 0; $i -lt 40; $i++) {
   if (-not (Get-Process -Id $started[0].Id -ErrorAction SilentlyContinue)) { break }
   try {
     if ((Invoke-WebRequest "$url/login/" -UseBasicParsing -TimeoutSec 10).StatusCode -eq 200) {
-      Write-Output "Supertech is running at $url"
+      Write-Output "AppLab is running at $url"
       return
     }
   } catch { }

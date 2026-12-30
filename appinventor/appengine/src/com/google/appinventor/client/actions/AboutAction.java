@@ -26,7 +26,7 @@ public class AboutAction implements Command {
   @Override
   public void execute() {
     final DialogBox db = new DialogBox(false, true);
-    db.setText("About Supertech");
+    db.setText("About AppLab");
     db.setStyleName("ode-DialogBox");
     db.setHeight("200px");
     db.setWidth("400px");
@@ -49,9 +49,9 @@ public class AboutAction implements Command {
       html += "<BR/><BR/><a href=\"" + tosUrl +
           "\" target=\"_blank\">" + MESSAGES.privacyTermsLink() + "</a>";
     }
-    html += "<BR/><BR/>Supertech is based on MIT App Inventor, which is open source under the "
+    html += "<BR/><BR/>AppLab is based on MIT App Inventor, which is open source under the "
         + "<a href=\"http://www.apache.org/licenses/LICENSE-2.0\" target=\"_blank\">Apache "
-        + "License 2.0</a>. Supertech is not affiliated with or endorsed by MIT.";
+        + "License 2.0</a>. AppLab is not affiliated with or endorsed by MIT.";
     HTML message = new HTML(html);
 
     SimplePanel holder = new SimplePanel();

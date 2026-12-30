@@ -378,11 +378,11 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label of the Text of showing resolved reports of reportlist")
   String moderationShowResolvedReports();
 
-  @DefaultMessage("An Email from Supertech Gallery")
+  @DefaultMessage("An Email from AppLab Gallery")
   @Description("Title of the email when moderator sends out an email")
   String moderationSendEmailTitle();
 
-  @DefaultMessage("Supertech Gallery: App Activated")
+  @DefaultMessage("AppLab Gallery: App Activated")
   @Description("Title of the email when app was activated")
   String moderationAppReactivatedTitle();
 
@@ -390,7 +390,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Body of the email when app was activated")
   String moderationAppReactivateBody(String title);
 
-  @DefaultMessage("Supertech Gallery: App Deactivated")
+  @DefaultMessage("AppLab Gallery: App Deactivated")
   @Description("Title of the email when app was deactivated")
   String moderationAppDeactivatedTitle();
 
@@ -400,8 +400,8 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in Ode.java
 
-  @DefaultMessage("Supertech")
-  @Description("Title for Supertech")
+  @DefaultMessage("AppLab")
+  @Description("Title for AppLab")
   String titleYoungAndroid();
 
   @DefaultMessage("An internal error has occurred. Report a bug?")
@@ -645,7 +645,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error message when the component descriptors for an extension are not parsable.")
   String extensionDescriptorCorrupt(String extensionName, String projectName);
 
-  @DefaultMessage("The project \"{0}\" contains an invalid extension. Supertech will attempt to continue.")
+  @DefaultMessage("The project \"{0}\" contains an invalid extension. AppLab will attempt to continue.")
   @Description("Error message when an extension descriptor pathname does not have the correct structure.")
   String invalidExtensionInProject(String projectName);
 
@@ -809,11 +809,11 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String settingsTabName();
 
   @DefaultMessage("Enable Project Autoload")
-  @Description("Menu item to enable automatic loading of projects when Supertech is opened.")
+  @Description("Menu item to enable automatic loading of projects when AppLab is opened.")
   String enableAutoload();
 
   @DefaultMessage("Disable Project Autoload")
-  @Description("Menu item to disable automatic loading of projects when Supertech is opened.")
+  @Description("Menu item to disable automatic loading of projects when AppLab is opened.")
   String disableAutoload();
 
   @DefaultMessage("Enable OpenDyslexic")
@@ -1689,7 +1689,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label in front of name in new screen dialog.")
   String formNameLabel();
 
-  @DefaultMessage("WARNING: The number of screens in this app might exceed the limits of Supertech. " +
+  @DefaultMessage("WARNING: The number of screens in this app might exceed the limits of AppLab. " +
                   "Click <a target=\"_blank\" href=\"/reference/other/manyscreens.html\">here</a> for advice about " +
                   "creating apps with many screens. " +
                   "<p>Do you really want to add another screen?</p>")
@@ -1735,9 +1735,9 @@ public interface OdeMessages extends Messages, ComponentTranslations {
       "a build request.")
   String buildServerBusyError();
 
-  @DefaultMessage("The build server is not compatible with this version of Supertech.")
+  @DefaultMessage("The build server is not compatible with this version of AppLab.")
   @Description("Error message reported when the build server is running a different version of " +
-      "the Supertech code.")
+      "the AppLab code.")
   String buildServerDifferentVersion();
 
   @DefaultMessage("Unable to generate code for {0}.")
@@ -1803,7 +1803,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   // Used in explorer/commands/DeleteFileCommand.java
 
   @DefaultMessage("Do you really want to delete this file?  It will be removed from " +
-      "the Supertech server.  Also, parts of your application may still refer to the deleted " +
+      "the AppLab server.  Also, parts of your application may still refer to the deleted " +
       "file, and you will need to change these.")
   @Description("Confirmation message that will be shown before deleting a file")
   String reallyDeleteFile();
@@ -1980,7 +1980,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String uploadKeystoreError();
 
   @DefaultMessage("Do you want to overwrite your keystore file?\n\n" +
-      "If you agree, your old keystore file will be completely removed from the Supertech " +
+      "If you agree, your old keystore file will be completely removed from the AppLab " +
       "server.\n\n" +
       "If you have published applications to the Google Play Store using the keystore you are " +
       "about to overwrite, you will lose the ability to update your applications.\n\n" +
@@ -1998,7 +1998,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String deleteKeystoreError();
 
   @DefaultMessage("Do you really want to delete your keystore file?\n\n" +
-      "If you agree, your old keystore file will be completely removed from the Supertech " +
+      "If you agree, your old keystore file will be completely removed from the AppLab " +
       "server. A new, but different, keystore file will be created automatically the next time " +
       "you package a project for the phone.\n\n" +
       "If you have published applications to the Google Play Store using the keystore you are " +
@@ -2128,7 +2128,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error message when filenames are 0 or 101+ characters long")
   String filenameBadSize();
 
-  @DefaultMessage("Uploading {0} to the Supertech server")
+  @DefaultMessage("Uploading {0} to the AppLab server")
   @Description("Message displayed when an asset is uploaded.")
   String fileUploadingMessage(String filename);
 
@@ -2399,7 +2399,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Title prefix for the gallery page sidebar that shows list of remixed apps.")
   String galleryAppsRemixesSidebar();
 
-  @DefaultMessage("Please explain why you feel this app is disrespectful or inappropriate, or otherwise breaks the <a href=\"http://google.com\">Supertech Gallery Community Guidelines.</a> " +
+  @DefaultMessage("Please explain why you feel this app is disrespectful or inappropriate, or otherwise breaks the <a href=\"http://google.com\">AppLab Gallery Community Guidelines.</a> " +
       "")
   @Description("Prompt for the gallery app report section.")
   String galleryReportPrompt();
@@ -2497,7 +2497,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in wizards/youngandroid/NewYoungAndroidProjectWizard.java
 
-  @DefaultMessage("Create new Supertech project")
+  @DefaultMessage("Create new AppLab project")
   @Description("Caption for the wizard to create a new Young Android project")
   String newYoungAndroidProjectWizardCaption();
 
@@ -2547,7 +2547,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in youngandroid/YoungAndroidFormUpgrader.java
 
-  @DefaultMessage("This project was created with an older version of the Supertech " +
+  @DefaultMessage("This project was created with an older version of the AppLab " +
       "system and was upgraded.\n{0}")
   @Description("Alert message displayed when a project is upgraded")
   String projectWasUpgraded(String details);
@@ -2556,12 +2556,12 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Alert message displayed when upgrade fails")
   String unexpectedProblem(String details);
 
-  @DefaultMessage("This project was saved with a newer version of the Supertech system. We " +
+  @DefaultMessage("This project was saved with a newer version of the AppLab system. We " +
       "will attempt to load the project, but there may be compatibility issues.")
   @Description("Alert message displayed when project is newer than system")
   String newerVersionProject();
 
-  @DefaultMessage("This project was saved with an early pre-release version of the Supertech " +
+  @DefaultMessage("This project was saved with an early pre-release version of the AppLab " +
       "system. We will attempt to load the project, but there may be compatibility issues.")
   @Description("Alert message displayed when upgrading a project without version numbers")
   String veryOldProject();
@@ -2609,7 +2609,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("")
   String startingConnectionDialog();
 
-  @DefaultMessage("Downloading {0} from the Supertech server...")
+  @DefaultMessage("Downloading {0} from the AppLab server...")
   @Description("Message to display when an asset is being downloaded from the server")
   String loadingAsset(String assetPath);
 
@@ -2618,7 +2618,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String sendingAssetToCompanion(String assetPath);
 
   // This error message is displayed as HTML
-  @DefaultMessage("Supertech is unable to compile this project.  " +
+  @DefaultMessage("AppLab is unable to compile this project.  " +
       "<br /> The compiler error output was <br /> {0}.")
   @Description("Compilation error, with error message.")
   String unableToCompile(String errorMesssage);
@@ -2669,7 +2669,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   @DefaultMessage("Your project lacks a mobileprovision profile, which is necessary to compile "
       + "your project. Please <a href=\"/reference/other/build-ios-apps.html\" target=\"_blank\">"
-      + "read more</a> about how to build iOS apps with Supertech.")
+      + "read more</a> about how to build iOS apps with AppLab.")
   @Description("Error message shown when the user fails to include a mobileprovision file.")
   String provisioningProfileNeeded();
 
@@ -5100,12 +5100,12 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String MockSpinnerAddItems();
 
   //Ode.java messages
-  @DefaultMessage("Welcome to Supertech!")
+  @DefaultMessage("Welcome to AppLab!")
   @Description("")
   String createNoProjectsDialogText();
 
-  @DefaultMessage("You do not have any projects in Supertech. " +
-      "To learn how to use Supertech, click the \"Guide\" " +
+  @DefaultMessage("You do not have any projects in AppLab. " +
+      "To learn how to use AppLab, click the \"Guide\" " +
       "link at the top of the window; or to start your first project, " +
       "click the \"Start New Project\" button at the upper left of the window.")
   @Description("")
@@ -5119,7 +5119,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("")
   String createNoprojectsDialogMessage2();
 
-  @DefaultMessage("Welcome to Supertech!")
+  @DefaultMessage("Welcome to AppLab!")
   @Description("")
   String createWelcomeDialogText();
 
@@ -5131,7 +5131,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("")
   String doNotShow();
 
-  @DefaultMessage("<h2>Please fill out a short voluntary survey so that we can learn more about our users and improve Supertech.</h2>")
+  @DefaultMessage("<h2>Please fill out a short voluntary survey so that we can learn more about our users and improve AppLab.</h2>")
   @Description("")
   String showSurveySplashMessage();
 
@@ -5152,7 +5152,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String invalidSessionDialogText();
 
   @DefaultMessage("<p><font color=red>Warning:</font> This session is out of date.</p>" +
-                "<p>This Supertech account has been opened from another location. " +
+                "<p>This AppLab account has been opened from another location. " +
                 "Using a single account from more than one location at the same time " +
                 "can damage your projects.</p>" +
                 "<p>Choose one of the buttons below to:" +
@@ -5183,13 +5183,13 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   @DefaultMessage("<p><font color=red>WARNING:</font> A second App " +
                 "Inventor session has been opened for this account. You may choose to " +
-                "continue with both sessions, but working with Supertech from more " +
+                "continue with both sessions, but working with AppLab from more " +
                 "than one session simultaneously can cause blocks to be lost in ways " +
-                "that cannot be recovered from the Supertech server.</p><p>" +
+                "that cannot be recovered from the AppLab server.</p><p>" +
                 "We recommend that people not open multiple sessions on the same " +
                 "account. But if you do need to work in this way, then you should " +
                 "regularly export your project to your local computer, so you will " +
-                "have a backup copy independent of the Supertech server. Use " +
+                "have a backup copy independent of the AppLab server. Use " +
                 "\"Export\" from the Projects menu to export the project.</p>")
   @Description("")
   String bashWarningDialogMessage();
@@ -5473,7 +5473,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("")
   String readOnlyMode();
 
-  @DefaultMessage("Either your session has expired, or Supertech has been upgraded. " +
+  @DefaultMessage("Either your session has expired, or AppLab has been upgraded. " +
     "You will need to \"Reload\" your session to continue. Press the \"Reload\" Button " +
     "below.")
   @Description("")
@@ -5924,7 +5924,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Set x-axis label values Type as Time")
   String labelTime();
 
-  @DefaultMessage("Welcome to Supertech! If you are looking for the classic Supertech look, you can switch in the User Interface Settings, or <a href=\"\">click here</a>.")
+  @DefaultMessage("Welcome to AppLab! If you are looking for the classic AppLab look, you can switch in the User Interface Settings, or <a href=\"\">click here</a>.")
   @Description("Message shown in the info popup when the user first opens the Neo UI.")
   String neoWelcomeMessage();
 

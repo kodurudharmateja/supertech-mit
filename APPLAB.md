@@ -1,12 +1,12 @@
-# Supertech
+# AppLab
 
-Supertech is a visual app builder based on
+AppLab is a visual app builder based on
 [MIT App Inventor](https://github.com/mit-cml/appinventor-sources), commit
 `8e290f995744feb9376d7d5d23eb58d32af5f309`.
 
 MIT App Inventor is Copyright Google Inc. and the Massachusetts Institute of
 Technology, released under the Apache License, Version 2.0 (see `LICENSE`).
-Supertech is not affiliated with or endorsed by MIT.
+AppLab is not affiliated with or endorsed by MIT.
 
 ## What was changed from the original
 
@@ -31,7 +31,7 @@ set in `jettybase/appinventor.ini.sample`. MIT has not released the page that it
 `appinventor/webruntime` is a different one. It starts from an unfinished public draft
 by Jessica Luu and Evan Patton
 ([pull request 3671](https://github.com/mit-cml/appinventor-sources/pull/3671)), which
-MIT has not merged. Supertech adds the code that runs the blocks: `yail-host.scm`,
+MIT has not merged. AppLab adds the code that runs the blocks: `yail-host.scm`,
 `yail-core.scm` (taken from the Android `runtime.scm`) and most of `index.html`.
 
 Nearly all components are written in JavaScript, in `appinventor/webruntime/web`. `core.js`
@@ -82,7 +82,7 @@ echo $env:JAVA_HOME
 ### 2. Download the code
 
 ```powershell
-git clone -c core.longpaths=true https://github.com/kodurudharmateja/supertech-mit C:\supertech
+git clone -c core.longpaths=true https://github.com/kodurudharmateja/supertech-mit C:\applab
 ```
 
 ### 3. Create the database (once)
@@ -98,7 +98,7 @@ Each command asks for your PostgreSQL password. If you installed another version
 ### 4. Build (once)
 
 ```powershell
-cd C:\supertech\appinventor
+cd C:\applab\appinventor
 ant MakeAuthKey
 ant noplay
 ```
@@ -108,11 +108,11 @@ The last command takes about 5 to 10 minutes and must end with `BUILD SUCCESSFUL
 ### 5. Start
 
 ```powershell
-cd C:\supertech
-powershell -ExecutionPolicy Bypass -File run-supertech.ps1
+cd C:\applab
+powershell -ExecutionPolicy Bypass -File run-applab.ps1
 ```
 
-Wait for "Supertech is running", then open http://127.0.0.1:8889 and choose
+Wait for "AppLab is running", then open http://127.0.0.1:8889 and choose
 **Continue Without An Account**.
 
 "Test in Web" (in the Connect menu) opens in a pop-up window, so allow pop-ups for this page.
@@ -120,7 +120,7 @@ Wait for "Supertech is running", then open http://127.0.0.1:8889 and choose
 ### 6. Stop
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File run-supertech.ps1 -Stop
+powershell -ExecutionPolicy Bypass -File run-applab.ps1 -Stop
 ```
 
 ### If something goes wrong
@@ -128,7 +128,7 @@ powershell -ExecutionPolicy Bypass -File run-supertech.ps1 -Stop
 - **"Port ... is already in use"**: another program uses that port. Close it and start again.
 - **"Could not open the appinventor_db database"**: PostgreSQL isn't running, or step 3 didn't finish.
 - **"Not built yet"**: step 4 didn't finish.
-- **The editor did not answer**: look at the logs in `C:\supertech\appinventor\build\supertech-logs`.
+- **The editor did not answer**: look at the logs in `C:\applab\appinventor\build\supertech-logs`.
 
 ## Run it on Linux or macOS
 
@@ -167,7 +167,7 @@ You need a Java 11 or 17 JDK, Apache Ant 1.10 and PostgreSQL.
 
 6. Open http://localhost:8888
 
-Supertech uses the same ports and the same database name as a local copy of MIT App
+AppLab uses the same ports and the same database name as a local copy of MIT App
 Inventor. Stop the other copy before you start this one. To keep their projects apart,
 create a second database and set its name in `jettybase/appinventor.ini.sample` (`jdbc.url`).
 

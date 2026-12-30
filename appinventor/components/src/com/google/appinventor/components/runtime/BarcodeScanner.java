@@ -168,7 +168,7 @@ public class BarcodeScanner extends AndroidNonvisibleComponent
    */
 
   @SimpleProperty(category = PropertyCategory.BEHAVIOR,
-    description = "If true Supertech will look for and use an external scanning" +
+    description = "If true AppLab will look for and use an external scanning" +
     " program such as \"Bar Code Scanner.\"")
   public boolean UseExternalScanner() {
     return useExternalScanner;

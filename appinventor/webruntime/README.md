@@ -20,4 +20,4 @@ The appengine module includes a new entry in the Connect menu titled "Test in We
 
 ## Known Issues / Limitations
 
-See "Test in Web" in `SUPERTECH.md` at the top of the repository.
+See "Test in Web" in `APPLAB.md` at the top of the repository.

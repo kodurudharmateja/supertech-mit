@@ -2097,7 +2097,7 @@ public class Form extends AppInventorCompatActivity
     // This desc won't apprear as a tooltip, since there's no block, but we'll keep it with the source.
     description = "If set to fixed,  screen layouts will be created for a single fixed-size screen and autoscaled. " +
                   "If set to responsive, screen layouts will use the actual resolution of the device.  " +
-                  "See the documentation on responsive design in Supertech for more information. " +
+                  "See the documentation on responsive design in AppLab for more information. " +
                   "This property appears on Screen1 only and controls the sizing for all screens in the app.",
     category = PropertyCategory.GENERAL)
   public void Sizing(String value) {
@@ -2195,7 +2195,7 @@ public class Form extends AppInventorCompatActivity
                   + "and the value for Screen 1 determines the behavior for all "
                   + "screens. The property defaults to \"true\" meaning that the App "
                   + "Inventor programmer must explicitly set it to \"false\" if Lisp "
-                  + "syntax is desired. In older versions of Supertech, this setting "
+                  + "syntax is desired. In older versions of AppLab, this setting "
                   + "defaulted to false. Older projects should not have been affected by "
                   + "this default settings update."
   )
@@ -2303,10 +2303,10 @@ public class Form extends AppInventorCompatActivity
   @SimpleProperty(userVisible = false, description = "Pick a design theme for your app. Themes change the appearance of an app, " +
                                                      "such as how buttons and text look. The most common themes are: </p> <ul> <li> <code>Classic</code>: " +
                                                      "This theme stays consistent whether you are looking at an Android, iOS, or the screen layout " +
-                                                     "in Supertech’s designer. Choose Classic if you want detailed control of the appearance " +
+                                                     "in AppLab’s designer. Choose Classic if you want detailed control of the appearance " +
                                                      "of your app. </li><li> <code>Device Default</code>: This theme makes your app resemble the other " +
                                                      "apps on your device. With the default theme, however, your app won’t look consistent across " +
-                                                     "Android, iOS, and Supertech’s designer. The best way to see the true appearance of your app is to view it using the Companion.</ul>",
+                                                     "Android, iOS, and AppLab’s designer. The best way to see the true appearance of your app is to view it using the Companion.</ul>",
     category = PropertyCategory.THEMING)
   public void Theme(String theme) {
     if (usesDefaultBackground) {

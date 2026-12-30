@@ -107,7 +107,7 @@ import java.io.IOException;
         + "formats, see "
         + "<a href=\"http://developer.android.com/guide/appendix/media-formats.html\""
         + " target=\"_blank\">Android Supported Media Formats</a>.</p>"
-        + "<p>Supertech only permits video files under 1 MB and "
+        + "<p>AppLab only permits video files under 1 MB and "
         + "limits the total size of an application to 5 MB, not all of which is "
         + "available for media (video, audio, and sound) files.  If your media "
         + "files are too large, you may get errors when packaging or installing "

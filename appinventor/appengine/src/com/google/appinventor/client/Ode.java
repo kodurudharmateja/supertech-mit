@@ -1819,13 +1819,13 @@ public class Ode implements EntryPoint {
     String code = AccountUtil.accountToCode(getUser().getUserEmail());
     String message;
     if (leaving) {
-      message = "You are leaving Supertech. If you wish to " +
+      message = "You are leaving AppLab. If you wish to " +
         " access any projects you created here in the future, be sure " +
         " to write down the code below and use it to re-enter " +
-        "Supertech.<br/><br/>Your Code: " + code;
+        "AppLab.<br/><br/>Your Code: " + code;
     } else {
       message = "You are logged in without an account.<br/>\n" +
-        "You can use the code below to re-enter Supertech and work " +
+        "You can use the code below to re-enter AppLab and work " +
         "on your projects again.<br/><br/>\n" +
         "Your Code is: " + code + "<br/>\n";
     }
@@ -2440,7 +2440,7 @@ public class Ode implements EntryPoint {
     dialogBox.setAnimationEnabled(true);
     dialogBox.center();
     if (now.compareTo(expiration) < 0) {         // Give warning
-      message = new HTML("This version of Supertech will expire: " + expiration.toString());
+      message = new HTML("This version of AppLab will expire: " + expiration.toString());
       Button okButton = new Button("Continue");
       okButton.addClickListener(new ClickListener() {
           public void onClick(Widget sender) {
@@ -2454,7 +2454,7 @@ public class Ode implements EntryPoint {
       dialogBox.setWidget(DialogBoxContents);
       dialogBox.show();
     } else {
-      message = new HTML("This copy of Supertech has expired");
+      message = new HTML("This copy of AppLab has expired");
       message.setStyleName("DialogBox-message");
       DialogBoxContents.add(message);
       dialogBox.setWidget(DialogBoxContents);

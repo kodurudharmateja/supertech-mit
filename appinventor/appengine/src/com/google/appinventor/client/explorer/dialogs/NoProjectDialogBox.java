@@ -77,7 +77,7 @@ public class NoProjectDialogBox extends DialogBox {
     // Add ARIA attributes for accessibility
     Roles.getDialogRole().set(getElement());
     getElement().setAttribute("aria-modal", "false"); // Not truly modal (auto-hide enabled)
-    getElement().setAttribute("aria-label", "Welcome to Supertech - Get Started");
+    getElement().setAttribute("aria-label", "Welcome to AppLab - Get Started");
 
     noDialogNewProject.setFocus(true);
     lastDialog = this;

@@ -82,7 +82,7 @@
     <link type="text/css" rel="stylesheet" href="static/css/nano.min.css">
     <noscript>
       <div class="floatingBox">
-        <h2> Supertech needs JavaScript enabled to run.</h2>
+        <h2> AppLab needs JavaScript enabled to run.</h2>
       </div>
     </noscript>
     <script type="text/javascript" src="<%=translation%>"></script>
@@ -92,7 +92,7 @@
   <body class="gwt-bodyRob">
     <div class="floatingBox" style="display:none" id="unsupported">
       <h2> Your browser might not be compatible. </h2>
-      To use Supertech, you must use a compatible browser.<br>
+      To use AppLab, you must use a compatible browser.<br>
       Currently the supported browsers are:
       <ul>
         <li> Google Chrome 55+ </li>

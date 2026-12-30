@@ -1,5 +1,5 @@
 ;;; -*- mode: scheme -*-
-;;; Supertech: block-language primitives taken from the Android runtime,
+;;; AppLab: block-language primitives taken from the Android runtime,
 ;;; buildserver/src/com/google/appinventor/buildserver/resources/runtime.scm
 ;;; Copyright 2009-2011 Google, All Rights reserved
 ;;; Copyright 2011-2026 MIT, All rights reserved

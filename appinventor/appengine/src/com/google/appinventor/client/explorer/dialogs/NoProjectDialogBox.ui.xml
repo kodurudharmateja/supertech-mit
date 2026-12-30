@@ -18,12 +18,12 @@
       <div class="ode-noDialogDivInnerHeader">
         <h3 class="ode-headerTitle">
           <ui:msg key="welcome"
-                  description="Welcome text preceding the Supertech logo">Welcome to
+                  description="Welcome text preceding the AppLab logo">Welcome to
           </ui:msg>
         </h3>
 
         <div id='ode-codiLogoDiv'>
-          <g:Image resource="{res.logo}" altText="SuperTeacher" height="64px" width="120px"/>
+          <g:Image resource="{res.logo}" altText="AppLab" height="64px" width="120px"/>
         </div>
       </div>
     </div>
@@ -49,7 +49,7 @@
           <p class="ode-noDialogExampleAbout">
             <ui:msg key="helloCodiDescription" description="Description of the Hello Codi app">
               Tap Codi the bee and hear it buzz. Our recommended first app to learn the
-              basics of Supertech.
+              basics of AppLab.
             </ui:msg>
           </p>
         </div>

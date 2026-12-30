@@ -86,7 +86,7 @@ public class AppStoreSettingsDialog {
       return;
     }
     if (passwordTextbox.getText().isEmpty()) {
-      Window.alert("You must provide your app-specific password for Supertech.");
+      Window.alert("You must provide your app-specific password for AppLab.");
       return;
     }
     String content = appleIdTextbox.getText() + "\n" + passwordTextbox.getText() + "\n";

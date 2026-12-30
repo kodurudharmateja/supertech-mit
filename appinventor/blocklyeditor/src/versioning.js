@@ -552,7 +552,7 @@ Blockly.Versioning.v17_blocksOverhaul = function(xmlFromFile, workspace) {
               var instance = splitComponent[0];
               var componentType = componentDb.instanceNameToTypeName(instance);
               if (componentType == instance && renameAlert === 0) {
-                alert("Your app was created in an earlier version of Supertech and may be loaded incorrectly."+
+                alert("Your app was created in an earlier version of AppLab and may be loaded incorrectly."+
                     " The problem is that it names a component instance"+
                     " the same as the component type, which is longer allowed.");
                 renameAlert = 1;

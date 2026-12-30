@@ -118,7 +118,7 @@ public final class Notifier extends AndroidNonvisibleComponent implements Compon
   @SimpleFunction(description = "Shows a dialog box with an optional title and message "
     + "(use empty strings if they are not wanted). This dialog box contains a spinning "
     + "artifact to indicate that the program is working. It cannot be canceled by the user "
-    + "but must be dismissed by the Supertech Program by using the DismissProgressDialog "
+    + "but must be dismissed by the AppLab Program by using the DismissProgressDialog "
     + "block.")
   public void ShowProgressDialog(String message, String title) {
     progressDialog(message, title);

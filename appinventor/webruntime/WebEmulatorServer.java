@@ -1,4 +1,4 @@
-// Copyright 2026 Supertech
+// Copyright 2026 AppLab
 // Released under the Apache License, Version 2.0
 // http://www.apache.org/licenses/LICENSE-2.0
 
@@ -103,7 +103,7 @@ public class WebEmulatorServer {
    * Fetches a page for the Web component, because browsers block most websites for scripts.
    *
    * <p>Only the page that this server serves may use it. Another website cannot send the
-   * X-Supertech-Proxy header without permission, and the Host check stops a website that points
+   * X-AppLab-Proxy header without permission, and the Host check stops a website that points
    * its own name at this computer.
    */
   private static void proxy(int port, HttpExchange exchange) throws IOException {
@@ -111,7 +111,7 @@ public class WebEmulatorServer {
       String host = exchange.getRequestHeaders().getFirst("Host");
       String origin = exchange.getRequestHeaders().getFirst("Origin");
       if (!exchange.getRequestMethod().equals("POST")
-          || !"1".equals(exchange.getRequestHeaders().getFirst("X-Supertech-Proxy"))
+          || !"1".equals(exchange.getRequestHeaders().getFirst("X-AppLab-Proxy"))
           || !(("localhost:" + port).equals(host) || ("127.0.0.1:" + port).equals(host))
           || !("http://" + host).equals(origin)) {
         exchange.sendResponseHeaders(403, -1);

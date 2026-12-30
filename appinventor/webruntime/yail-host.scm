@@ -1,5 +1,5 @@
 ;;; -*- mode: scheme -*-
-;;; Supertech: browser versions of the block-language primitives.
+;;; AppLab: browser versions of the block-language primitives.
 ;;;
 ;;; The Android runtime (buildserver/.../resources/runtime.scm) implements these by calling
 ;;; Java. This file supplies the same names in plain Scheme for "Test in Web".

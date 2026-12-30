@@ -33,7 +33,7 @@
     <script src="https://apis.google.com/js/platform.js" async defer></script>
 
 
-    <title>Supertech</title>
+    <title>AppLab</title>
     <link rel="icon" href="/favicon.ico">
     <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css"/>
 <% if (useGoogle) { %>
@@ -178,7 +178,7 @@
   </head>
 <body>
 <main class="st-card">
-  <img class="st-logo" src="/static/images/superteacher-logo.png" alt="SuperTeacher">
+  <img class="st-logo" src="/static/images/applab-logo.png" alt="AppLab">
   <center>
     <h1>${pleaselogin}</h1>
   </center>

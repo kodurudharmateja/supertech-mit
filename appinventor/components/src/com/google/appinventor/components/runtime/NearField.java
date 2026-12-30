@@ -39,7 +39,7 @@ import com.google.appinventor.components.runtime.util.SdkLevel;
     "<p>In order to read and write text tags, the component must have its " +
     "<code>ReadMode</code> property set to True or False respectively.</p>" +
     "<p><strong>Note:</strong> This component will only work on Screen1 of" +
-    " any Supertech app.</p>",
+    " any AppLab app.</p>",
     category = ComponentCategory.SENSORS,
     nonVisible = true,
     iconName = "images/nearfield.png")
