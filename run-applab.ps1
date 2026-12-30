@@ -81,7 +81,9 @@ $settings = [ordered]@{
   'build.server.host'   = "localhost:$BuildPort"
   'build.server.return' = "127.0.0.1:$Port"
   'port.public'         = "$Port"
-  'web.emulator.url'    = "http://localhost:$WebPort"
+  # Same host name as the editor. Otherwise browsers block Test in Web from getting the
+  # project's files, and the window stays empty.
+  'web.emulator.url'    = "http://127.0.0.1:$WebPort"
   'jdbc.url'            = 'jdbc:postgresql://localhost/appinventor_db?currentSchema=supertech'
 }
 foreach ($key in $settings.Keys) {
