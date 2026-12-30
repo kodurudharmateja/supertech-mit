@@ -1470,6 +1470,12 @@ Blockly.ReplMgr.startRepl = function(already, chromebook, emulator, usb, browser
         if (browser) {
             rs.skipMacros = true;
             rs.hasfetchassets = true;
+            // The browser sends the sign-in cookie, which the page needs to download the
+            // project's files, only if both use the same name for this computer.
+            const local = /^(http:\/\/)(localhost|127\.0\.0\.1)(?=[:/]|$)/;
+            if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+                browser = browser.replace(local, '$1' + window.location.hostname);
+            }
             rs.webEmulatorUrl = browser;
             if (window.emulatorWatcher) {
                 clearInterval(window.emulatorWatcher);

@@ -82,22 +82,26 @@ top.FileSystemSimulator = FileSystemSimulator;
 class AssetFetcher {
   static loadedAssets = {};
   static async fetchAssets(cookie, projectId, baseUrl, filename) {
-    let response = await fetch(`${baseUrl}/ode/download/file/${projectId}/${filename}`, {
-      method: 'GET',
-      credentials: 'include',
-      headers: {
-        'Cookie': 'AppInventor = ' + cookie
+    try {
+      const response = await fetch(`${baseUrl}/ode/download/file/${projectId}/${filename}`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+          'Cookie': 'AppInventor = ' + cookie
+        }
+      });
+      if (!response.ok) {
+        throw new Error(response.statusText || response.status);
       }
-    });
-    if (!response.ok) {
-      throw new Error(`Failed to fetch asset: ${response.statusText}`);
+      const base64 = await blobToBase64(await response.blob());
+      AssetFetcher.loadedAssets[filename.substring('assets/'.length)] = base64;
+    } catch (e) {
+      // Without an answer, the editor would wait forever and the screen would stay empty.
+      RetValManager.assetTransferFailed(filename, e.message);
+      return;
     }
-    let blob = await response.blob();
-    let base64 = await blobToBase64(blob);
-    AssetFetcher.loadedAssets[filename.substring('assets/'.length)] = base64;
     RetValManager.assetTransferred(filename);
   }
-
 
   static getLoadedAsset(filename) {
     if (filename.startsWith('file:///android_asset/')) {
@@ -142,6 +146,17 @@ class RetValManager {
 
   static extensionsLoaded() {
     let response = {status: 'OK', type: 'extensionsLoaded'};
+    RetValManager.values.push(response);
+    console.log(response);
+    if (window.opener) {
+      window.opener.postMessage(response, EDITOR_ORIGIN);
+    }
+  }
+
+  static assetTransferFailed(filename, reason) {
+    const name = filename.replace(/^assets\//, '');
+    const response = {status: 'OK', type: 'assetTransferFailed', value: filename,
+      message: `${name} could not be loaded into Test in Web (${reason}).`};
     RetValManager.values.push(response);
     console.log(response);
     if (window.opener) {
