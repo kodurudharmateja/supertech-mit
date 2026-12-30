@@ -202,7 +202,7 @@ public class LoginServlet extends HttpServlet {
       userInfo.setUserId(user.getUserId()); // This effectively logs us in!
       out = setCookieOutput(userInfo, resp);
 //      req.getSession().setAttribute("userid", user.getUserId()); // This effectively logs us in!
-      out.println("<html><head><title>Set Your Password</title>\n");
+      out.println("<html><head><title>Set Your Password</title><link rel=\"stylesheet\" href=\"/static/css/signin.css\">\n");
       out.println("</head>\n<body>\n");
       out.println("<h1>" + bundle.getString("setyourpassword") + "</h1>\n");
       out.println("<form method=POST action=\"" + req.getRequestURI() + "\">");
@@ -214,14 +214,14 @@ public class LoginServlet extends HttpServlet {
       return;
     } else if (page.equals("linksent")) {
       out = setCookieOutput(userInfo, resp);
-      out.println("<html><head><title>" + bundle.getString("linksent") + "</title></head>\n");
+      out.println("<html><head><title>" + bundle.getString("linksent") + "</title><link rel=\"stylesheet\" href=\"/static/css/signin.css\"></head>\n");
       out.println("<body>\n");
       out.println("<h1>" + bundle.getString("linksent") + "</h1>\n");
       out.println("<p>" + bundle.getString("checkemail") + "</p>\n");
       return;
     } else if (page.equals("sendlink")) {
       out = setCookieOutput(userInfo, resp);
-      out.println("<head><title>" + bundle.getString("requestreset") + "</title></head>\n");
+      out.println("<head><title>" + bundle.getString("requestreset") + "</title><link rel=\"stylesheet\" href=\"/static/css/signin.css\"></head>\n");
       out.println("<body>\n");
       out.println("<h1>" + bundle.getString("requestlink") + "</h1>\n");
       out.println("<p>" + bundle.getString("requestinstructions") + "</p>\n");

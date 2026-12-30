@@ -16,7 +16,7 @@
       <g:FlowPanel styleName="buttonRow" >
         <g:Button ui:field='infoButton' text='{messages.aiaMediaAssetHelp}' visible="false"
                   styleName="ode-ProjectListButton"  />
-        <g:Button ui:field='cancelButton' text='{messages.cancelButton}'  styleName="ode-ProjectListButton" />
+        <g:Button ui:field='cancelButton' addStyleNames="st-second" text='{messages.cancelButton}'  styleName="ode-ProjectListButton" />
         <g:Button ui:field='okButton' text='{messages.okButton}' styleName="ode-ProjectListButton" />
       </g:FlowPanel>
     </g:FlowPanel>

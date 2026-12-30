@@ -8,34 +8,34 @@
 @def background-image                   url('static/images/squairy_light.png');
 @def closed-backpack                    url('../blocklyeditor/media/backpack-closed-copy.png');
 /* Greens */
-@def selected-color                     #1f3a93;
-@def bar-color                          #c9d5f3;
-@def tab-bar-background-color           #eaf0fc;
+@def selected-color                     #2e8ad4;
+@def bar-color                          #d4e9fa;
+@def tab-bar-background-color           #edf6fd;
 
 /* Greys */
 @def v-white #ffffff;
-@def v-black #000000;
-@def v-black-shadow                     rgba(0, 0, 0, 0.025);
-@def container-shadow                   rgba(0,0,0,0.1);
+@def v-black #1c2a3a;
+@def v-black-shadow                     rgba(28, 42, 58, 0.04);
+@def container-shadow                   rgba(28, 42, 58, 0.12);
 @def button-shadow-color                rgba(0, 0, 0, 0.15);
-@def gray-200 #eeeeee;
-@def gray-300 #ddd;
-@def gray-400 #bbb;
-@def gray-450 #aaa;
-@def gray-500 #999;
-@def gray-550 #888;
-@def gray-700 #555;
-@def gray-800 #444;
-@def gray-900 #333;
+@def gray-200 #f0eeeb;
+@def gray-300 #e4e6e8;
+@def gray-400 #dce0e4;
+@def gray-450 #b4bcc4;
+@def gray-500 #8792a0;
+@def gray-550 #6f7c8a;
+@def gray-700 #5c6b7a;
+@def gray-800 #1c2a3a;
+@def gray-900 #1c2a3a;
 
-@def  blockly-indicator #555;
+@def  blockly-indicator #5c6b7a;
 
 /* Colors */
 /* blue */
-@def explorer-border                    #D6E9F8;
-@def simple-panel-border                #67A7E3;
-@def simple-panel-shadow                rgba(82, 168, 236, 0.8);
-@def project-color                      #112abb;
+@def explorer-border                    #d4e9fa;
+@def simple-panel-border                #4ba3e8;
+@def simple-panel-shadow                rgba(75, 163, 232, 0.7);
+@def project-color                      #2e8ad4;
 
 @def phoneLandscape                      url('static/images/phoneLandscapeModern.png');
 @def phonePortrait                       url('static/images/phonePortraitModern.png');
@@ -48,15 +48,22 @@
 @def navigationbarLandscape              url('static/images/navigationbarLandscape.png');
 
 
-@def clr-primary-75 #f3f6fd;
-@def clr-primary #5fc9bf;
+@def clr-primary-75 #fafaf8;
+@def clr-primary #f0a030;
 
 @def error   #ff6666;
 @def v-red   #ff0000;
 
-@def row-highlight  rgba(167, 36, 122, 0.21);
-@def text-highlight rgba(167, 36, 122, 1);
+@def row-highlight  rgba(75, 163, 232, 0.16);
+@def text-highlight #1f74b8;
 
-
-
-
+/* The colors of superteacher.in, for superteacher.css */
+@def st-surface #fafaf8;
+@def st-warm-hover #d98e20;
+@def st-on-warm #1c2a3a;
+@def st-line #e4e6e8;
+@def st-tint #e6f2fc;
+@def st-tint-hover #d4e9fa;
+@def st-on-tint #1f74b8;
+@def st-shadow rgba(28, 42, 58, 0.08);
+@def st-scrollbar #b9c1c9;

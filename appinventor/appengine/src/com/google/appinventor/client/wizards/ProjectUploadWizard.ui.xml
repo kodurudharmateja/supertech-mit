@@ -13,7 +13,7 @@
     <g:FlowPanel styleName="uploadDialogContent">
       <g:FileUpload ui:field="upload" />
       <g:FlowPanel styleName="buttonRow" >
-        <g:Button ui:field='cancelButton' text='{messages.cancelButton}'  />
+        <g:Button ui:field='cancelButton' addStyleNames="st-second" text='{messages.cancelButton}'  />
         <g:Button ui:field='okButton' text='{messages.okButton}' />
       </g:FlowPanel>
     </g:FlowPanel>

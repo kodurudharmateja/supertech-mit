@@ -35,7 +35,7 @@
 
     <title>AppLab</title>
     <link rel="icon" href="/favicon.ico">
-    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="/static/css/fonts.css">
 <% if (useGoogle) { %>
     <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
     <script language=javascript>
@@ -101,9 +101,12 @@
     body {
       margin: 0;
       padding: 40px 16px;
-      background: #eef2fa;
-      color: #1f2a44;
-      font-family: 'Roboto', Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      box-sizing: border-box;
+      background: radial-gradient(60% 50% at 85% 15%, rgba(75, 163, 232, 0.14), transparent 70%),
+          radial-gradient(50% 45% at 10% 90%, rgba(240, 160, 48, 0.14), transparent 70%), #fafaf8;
+      color: #1c2a3a;
+      font-family: Poppins, system-ui, sans-serif;
     }
     .st-card {
       box-sizing: border-box;
@@ -111,36 +114,68 @@
       margin: 0 auto;
       padding: 32px 24px;
       background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 2px 14px rgba(31, 42, 68, 0.12);
+      border: 1px solid rgba(28, 42, 58, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(28, 42, 58, 0.1);
     }
     .st-logo {
       display: block;
-      width: 220px;
+      width: 170px;
       max-width: 100%;
       margin: 0 auto 8px;
     }
     .st-card h1 {
-      font-size: 22px;
-      font-weight: 500;
+      font-size: 24px;
+      font-weight: 600;
     }
     .st-card input[type=text], .st-card input[type=password] {
       padding: 8px;
-      border: 1px solid #a9b4cc;
-      border-radius: 6px;
-      font-size: 15px;
+      border: 1px solid #c5ccd4;
+      border-radius: 10px;
+      color: inherit;
+      font: 400 15px Poppins, system-ui, sans-serif;
+    }
+    .st-card input[name=email], .st-card input[name=password] {
+      box-sizing: border-box;
+      width: min(360px, 60vw);
+    }
+    .st-code {
+      padding: 20px 12px;
+      border: 1px solid rgba(28, 42, 58, 0.1);
+      border-radius: 16px;
+      background: #fafaf8;
+    }
+    .st-code input[type=text] {
+      width: 60px;
+      margin: 8px 2px 0;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .st-card input[type=submit].st-second {
+      border: 1px solid rgba(28, 42, 58, 0.15);
+      background: #fff;
+    }
+    .st-card input[type=submit].st-second:hover {
+      background: #e6f2fc;
+    }
+    .st-card input:focus-visible {
+      outline: 2px solid #4ba3e8;
+      outline-offset: 1px;
     }
     .st-card input[type=submit] {
       padding: 10px 22px;
       border: 0;
-      border-radius: 8px;
-      background: #1f3a93;
-      color: #fff;
-      font-size: 16px !important;
+      border-radius: 999px;
+      background: #f0a030;
+      color: #1c2a3a;
+      font: 600 16px Poppins, system-ui, sans-serif !important;
       cursor: pointer;
     }
+    .st-card input[type=submit]:hover {
+      background: #d98e20;
+    }
     .st-card a {
-      color: #1f3a93;
+      color: #1f74b8;
     }
     #customBtn {
       display: inline-block;
@@ -171,8 +206,7 @@
       padding-right: 42px;
       font-size: 14px;
       font-weight: bold;
-      /* Use the Roboto font that is loaded in the <head> */
-      font-family: 'Roboto', sans-serif;
+      font-family: Poppins, sans-serif;
     }
   </style>
   </head>
@@ -232,20 +266,18 @@ out.println("<center><font color=red><b>" + error + "</b></font></center><br/>")
 <center>
 <form method=POST action="/login">
 <input type=hidden name=noaccount value=true>
-<input type=submit style="font-size: 20px" value="Continue Without An Account">
+<input type=submit class="st-second" value="Continue Without An Account">
 </form>
 </center>
-<br/><br/>or<br/><br/>
-<table border=1 cellpadding=10>
-<tr><td><center>
+<p>or</p>
+<div class="st-code">
 <form method=POST action="/login">
 <input type=hidden name=revisit value=true>
-Your Revisit Code:&nbsp;<input type=text name=A value="" size=6 maxlength=6>-<input type=text name=B value="" size=6 maxlength=6>-<input type=text name=C size=6 maxlength=6 value="">-
+Your Revisit Code:<br/><input type=text name=A value="" size=6 maxlength=6>-<input type=text name=B value="" size=6 maxlength=6>-<input type=text name=C size=6 maxlength=6 value="">-
 <input type=text name=D size=6 maxlength=6 value=""><br/><br/>
-<input type=submit value="Enter with Revisit Code">
+<input type=submit class="st-second" value="Enter with Revisit Code">
 </form>
-</center>
-</td></tr></table>
+</div>
 </center>
 <% } %>
 <% if (useGoogle) { %>

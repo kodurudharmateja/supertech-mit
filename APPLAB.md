@@ -12,7 +12,7 @@ AppLab is not affiliated with or endorsed by MIT.
 
 - The product name in the editor, sign-in page, emails and help text, in every language.
 - The logo, icon and favicon, and the look of the sign-in page.
-- The colors of the editor.
+- The fonts and colors, which follow [superteacher.in](https://superteacher.in/) (see "Fonts and colors").
 - The About box, which now credits MIT App Inventor.
 - "Test in Web (BETA)" in the Connect menu is switched on and has a page behind it.
 - A new component, TrainedModel, runs models from AI Studio.
@@ -60,6 +60,24 @@ most websites for scripts. Only the Test in Web page itself can use it.
 The compiled block runtime is in `appinventor/webruntime/dist`. To change it, install
 [Gambit Scheme](https://gambitscheme.org/) 4.9.7 and run `ant` in
 `appinventor/webruntime`.
+
+## Fonts and colors
+
+AppLab uses the Poppins font and the blue, orange and warm white of superteacher.in. These
+files, in `appinventor/appengine`, set them:
+
+- `src/com/google/appinventor/client/style/neo/lightNeo.css` and `darkNeo.css`: the colors of
+  the light and dark themes. Change a color here first.
+- `src/com/google/appinventor/client/style/neo/superteacher.css`: the shapes, such as round
+  buttons and cards. It is loaded after `neo.css`, which is MIT's.
+- `war/login.jsp`, `war/static/css/signin.css` and `war/Ya_tos_form.html`: the sign-in,
+  password and terms pages.
+- `war/static/css/fonts.css`: the fonts.
+- `src/com/google/appinventor/client/style/classic/light.css` and `dark.css`: the colors of the
+  Classic style, which people can choose under Settings, User Interface.
+
+After a change, build again (`ant noplay`). The colors of the blocks are
+the original ones, so that MIT's tutorials still match.
 
 ## Models from AI Studio
 

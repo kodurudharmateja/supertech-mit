@@ -1,0 +1,350 @@
+/* Copyright 2026 AppLab. Released under the Apache License, Version 2.0. */
+/*
+ * The look of superteacher.in: warm white surfaces, rounded buttons, blue for what is selected and
+ * orange for the main action. This file comes after neo.css and only changes its looks. The
+ * colors are in lightNeo.css and darkNeo.css.
+ */
+
+body,
+.ode-Root {
+  background: st-surface;
+}
+
+body {
+  color: v-black;
+}
+
+/* The bar at the top */
+
+.ode-TopPanel {
+  border: 0;
+  border-bottom: 1px solid st-line;
+  border-radius: 0;
+  box-shadow: 0 2px 10px st-shadow;
+}
+
+.ode-TopPanelButton,
+.ActionDropDown-Default,
+.ActionDropDown-Options {
+  background-color: transparent;
+  border-radius: 999px;
+  color: gray-700;
+  padding: 5px 14px;
+}
+
+.ode-TopPanelButton:hover,
+.ActionDropDown-Default:hover,
+.ActionDropDown-Options:hover {
+  background-color: st-tint;
+  color: st-on-tint;
+}
+
+.ode-TopPanelAccount a {
+  color: st-on-tint;
+}
+
+/* Buttons */
+
+.ode-ProjectListButton,
+.ode-TextButton,
+.gwt-Button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  color: st-on-warm;
+  padding: 5px 16px;
+}
+
+.ode-ProjectListButton-up-hovering,
+.ode-ProjectListButton:hover,
+.ode-TextButton:hover,
+.gwt-Button:hover,
+.ode-DialogBox .gwt-Button:hover {
+  background-color: st-warm-hover;
+  color: st-on-warm;
+}
+
+.ode-DialogBox .download-button span {
+  color: st-on-warm;
+}
+
+.ode-ProjectListButton:focus-visible,
+.ode-TextButton:focus-visible,
+.ode-TopPanelButton:focus-visible,
+.gwt-Button:focus-visible {
+  outline: 2px solid selected-color;
+  outline-offset: 2px;
+}
+
+.inline,
+.action {
+  background-color: v-white;
+  border: 1px solid st-line;
+  color: v-black;
+}
+
+.inline:hover,
+.action:hover {
+  background-color: st-tint;
+  color: st-on-tint;
+}
+
+.danger {
+  background-color: #fde3e3;
+  border-color: #f5c2c2;
+  color: #b42332;
+}
+
+.danger:hover {
+  background-color: #f9cccc;
+  color: #951c29;
+}
+
+/* The current view of the editor is marked in blue, like the current page on the site. */
+
+.ya-Toolbar .right .primary,
+.ode-DialogBox .st-second,
+.ode-PanelButtons .ode-TextButton {
+  background-color: v-white;
+  border: 1px solid st-line;
+  color: v-black;
+}
+
+.ya-Toolbar .right .primary:hover,
+.ode-DialogBox .st-second:hover,
+.ode-PanelButtons .ode-TextButton:hover {
+  background-color: st-tint;
+  color: st-on-tint;
+}
+
+.ya-Toolbar .right .primary.ode-ProjectListButton-up-disabled,
+.ya-Toolbar .right .primary.ode-ProjectListButton-down-disabled {
+  background-color: st-tint-hover;
+  color: st-on-tint;
+  opacity: 1;
+}
+
+/* Buttons in a row share their straight sides. */
+
+.bleft {
+  border-radius: 999px 0 0 999px;
+}
+
+.bright {
+  border-radius: 0 999px 999px 0;
+}
+
+.bcenter {
+  border-radius: 0;
+  border-width: 1px 0;
+}
+
+.bright,
+.bcenter,
+.bcenter + .bcenter {
+  border-left: 1px solid st-line;
+}
+
+/* The Export button is the last one that shows in its row. */
+.ya-Toolbar .center .inline.bcenter {
+  border-radius: 0 999px 999px 0;
+  border-right-width: 1px;
+}
+
+.ya-Toolbar .center .inline.bcenter.primary {
+  border-radius: 0;
+  border-right-width: 0;
+}
+
+/* Menus and dialogs */
+
+.gwt-PopupPanel {
+  border: 1px solid st-line;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px container-shadow;
+}
+
+.ode-ContextMenu {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ode-ContextMenuItem,
+.ode-ContextMenuItem-Red,
+.ode-CurrentColor {
+  color: v-black;
+}
+
+.ode-ContextMenuItem-selected {
+  background: st-tint;
+  color: st-on-tint;
+}
+
+.ode-ContextMenuItem-Red-selected {
+  background: #fde3e3;
+  color: #b42332;
+}
+
+.ode-ContextMenuItem-disabled {
+  color: gray-500;
+}
+
+.ode-DialogBox,
+.ode-ComponentHelpPopup {
+  border-radius: 16px;
+  box-shadow: 0 16px 48px container-shadow;
+}
+
+.ode-DialogBox .Caption {
+  color: v-black;
+  font-weight: 600;
+}
+
+.gwt-PopupPanelGlass {
+  background-color: #1c2a3a;
+  opacity: 0.4;
+}
+
+.gwt-ProgressBar-shell {
+  background-color: st-tint;
+  border: 1px solid st-line;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* The list of projects */
+
+.ode-ProjectTable {
+  border-radius: 12px;
+  margin: 4px 16px;
+}
+
+.ode-ProjectHeaderRow,
+.ode-ProjectRowUnHighlighted {
+  border-radius: 0;
+}
+
+.ode-ProjectRowUnHighlighted:hover {
+  background: st-tint;
+}
+
+/* The editor */
+
+.ya-Toolbar {
+  background-color: st-surface;
+}
+
+.ya-Toolbar .ya-ProjectName {
+  font-weight: 600;
+}
+
+.ode-CollapsablePanel .gwt-DisclosurePanel .header,
+.ode-PaletteCategoryHeader,
+.gwt-StackPanel .gwt-StackPanelItem,
+.ode-AssetsTitle,
+.ode-PropertiesComponentName {
+  background-color: st-surface;
+  color: v-black;
+  font-weight: 500;
+}
+
+.ode-CollapsablePanel .gwt-DisclosurePanel .header:hover,
+.ode-PaletteCategoryHeader:hover {
+  background-color: st-tint;
+}
+
+.ode-SimplePaletteItem:hover {
+  background-color: st-tint;
+}
+
+.ode-SimplePaletteItem:hover .ode-SimplePaletteItem-caption {
+  color: st-on-tint;
+}
+
+.gwt-Tree .gwt-TreeItem span {
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.gwt-Tree .gwt-TreeItem span:hover {
+  background-color: st-tint;
+  color: st-on-tint;
+}
+
+.ode-Designer-LeftColumn,
+.ode-Designer-RightColumns,
+.ode-PropertiesPanel,
+.ode-Box-content {
+  background-color: st-surface;
+}
+
+.ode-ComponentTable td,
+.gwt-Tree .gwt-TreeItem,
+.ode-SimplePaletteItem-caption {
+  color: v-black;
+}
+
+select,
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="email"],
+input[type="search"] {
+  border-radius: 8px;
+  color: v-black;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+}
+
+.ode-PropertiesPanel input[type="text"] {
+  box-sizing: border-box;
+  max-width: 165px;
+}
+
+.ode-PropertiesPanel textarea {
+  max-width: 150px;
+}
+
+input[type="file"],
+input[type="file"]:focus {
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  outline: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: selected-color;
+}
+
+html {
+  scrollbar-color: st-scrollbar transparent;
+}
+
+.ode-PropertyCategoryHeader {
+  border-color: st-line;
+  color: gray-700;
+}
+
+.ode-PropertyLabel {
+  color: gray-700;
+}
+
+/* These show the phone, not AppLab. */
+
+.ode-SimpleMockFormNavigationBarPortrait,
+.ode-SimpleMockFormNavigationBarLandscape {
+  background-color: #000;
+}
+
+.ode-SimpleMockForm .gwt-Button,
+.ode-SimpleMockFormDark .gwt-Button {
+  border-radius: 2px;
+  padding: 4px 10px;
+}
+
+.ode-SimpleMockForm input,
+.ode-SimpleMockForm textarea,
+.ode-SimpleMockForm select {
+  border-radius: 0;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+}

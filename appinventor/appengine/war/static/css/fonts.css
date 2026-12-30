@@ -22,6 +22,12 @@
 }
 
 @font-face {
+  font-weight: 600;
+  font-family: Poppins;
+  src: local('Poppins SemiBold'), local('Poppins-SemiBold'), url('../fonts/Poppins-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
   font-family: 'Material Icons';
   font-style: normal;
   font-weight: 400;

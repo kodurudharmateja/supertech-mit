@@ -18,7 +18,7 @@
         <g:Tree ui:field='tree' />
       </g:FlowPanel>
       <g:FlowPanel styleName="buttonRow" >
-        <g:Button ui:field='cancelButton' text='{messages.cancelButton}'  />
+        <g:Button ui:field='cancelButton' addStyleNames="st-second" text='{messages.cancelButton}'  />
         <g:Button ui:field='moveButton' text='{messages.okButton}' />
       </g:FlowPanel>
       <g:Button ui:field='bottomInvisible' styleName="FocusTrap"/>

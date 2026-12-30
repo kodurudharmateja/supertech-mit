@@ -1224,3 +1224,8 @@ rect.gridBackground {
 .blocklyCount {
   fill: v-black;
 }
+
+.ode-PropertyLabel,
+.ode-PropertyCategoryHeader {
+  color: gray-700;
+}

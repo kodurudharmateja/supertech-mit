@@ -48,7 +48,7 @@
       <g:ListBox multipleSelect="false" ui:field="themeSelector" title="{messages.selectTheme}" />
     </g:FlowPanel>
       <g:FlowPanel styleName="buttonRow">
-        <g:Button ui:field="cancelButton" text='{messages.cancelButton}' styleName="ode-ProjectListButton"/>
+        <g:Button ui:field="cancelButton" addStyleNames="st-second" text='{messages.cancelButton}' styleName="ode-ProjectListButton"/>
         <g:Button ui:field="applyButton" text='{messages.okButton}' styleName="ode-ProjectListButton"/>
       </g:FlowPanel>
       <g:Button ui:field='bottomInvisible' styleName="FocusTrap" tabIndex="-1" />

@@ -1,15 +1,15 @@
 @def logo-image                         url('static/images/applab-logo-wide-dark.png');
 @def background-image                   url('static/images/squairy_dark.jpg');
 
-@def clr-primary-50 #838e6f;
-@def clr-primary-75 #1a1a1a;
+@def clr-primary-50 #34506a;
+@def clr-primary-75 #151a20;
 
-@def clr-primary-200 #727f5c;
-@def clr-primary #cbe397;
-@def clr-primary-500 #838e6f;
-@def clr-primary-600 #62704a;
+@def clr-primary-200 #2a3f54;
+@def clr-primary #a8d7ff;
+@def clr-primary-500 #34506a;
+@def clr-primary-600 #4ba3e8;
 
-@def clr-primary-700 #838e6f;
+@def clr-primary-700 #34506a;
 
 @def error #ff6666;
 @def v-red #ff0000;
@@ -29,7 +29,7 @@
 @def gray-800 #f2f2f2;
 @def gray-900 #fafafa;
 
-@def v-white #121212;
+@def v-white #202831;
 @def v-black #ccc;
 @def srfc-high-emphasis rgba(17, 17, 17, 0.95);
 @def elevation-6 rgba(0,0,0,0.1);
@@ -37,14 +37,14 @@
 @def elevation-16 rgba(255, 255, 255, 0.15);
 /* Colors */
 /* orange */
-@def blocks-designer-color              #f89406;
-@def project-background-color           #4F4f2C;
+@def blocks-designer-color              #f0a030;
+@def project-background-color           #253e54;
 /* blue */
 @def explorer-border                    #D6E9F8;
-@def simple-panel-border                #67A7E3;
+@def simple-panel-border                #4ba3e8;
 @def simple-panel-shadow                rgba(82, 168, 236, 0.8);
 @def project-color                      #F9FAF5;
-@def project-background                  #3a4b1e;
+@def project-background                  #253e54;
 
 
 /* Mockforms */

@@ -58,7 +58,7 @@ body.blocklyMinimalBody {
 }
 
 body {
-  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-family: Poppins, Roboto, Helvetica, Arial, sans-serif;
   /* TODO(opensource): Change to commented version below once we're ready */
   background: lightgrey url(../images/squairy_light.png);
 }

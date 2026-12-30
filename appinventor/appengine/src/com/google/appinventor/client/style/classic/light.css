@@ -1,14 +1,14 @@
 @def logo-image                         url('static/images/applab-logo-wide.png');
 @def background-image                   url('static/images/squairy_light.png');
 @def closed-backpack                    url('../blocklyeditor/media/backpack-closed-copy.png');
-@def clr-primary-50 #f3f8e6;
-@def clr-primary-75 #f3f6fd;
-@def clr-primary-200 #ccddb3;
-@def clr-primary #a4cf47;
-@def clr-primary-600 #1f3a93;
-@def clr-primary-500 #eaf0fc;
+@def clr-primary-50 #f0f7fd;
+@def clr-primary-75 #fafaf8;
+@def clr-primary-200 #d4e9fa;
+@def clr-primary #4ba3e8;
+@def clr-primary-600 #2e8ad4;
+@def clr-primary-500 #e6f2fc;
 
-@def clr-primary-700 #c9d5f3;
+@def clr-primary-700 #d4e9fa;
 
 /* destructive-action-hover  */
 @def error #ff6666;
@@ -53,13 +53,13 @@
 
 /* Colors */
 /* orange */
-@def blocks-designer-color              #F88D34;
-@def project-background-color           #fff6c3;
+@def blocks-designer-color              #f0a030;
+@def project-background-color           #fdf0db;
 /* blue TODO get from srlane */
-@def explorer-border                    #D6E9F8;
-@def simple-panel-border                #67A7E3;
+@def explorer-border                    #d4e9fa;
+@def simple-panel-border                #4ba3e8;
 @def simple-panel-shadow                rgba(82, 168, 236, 0.8);
-@def project-color                      #112abb;
+@def project-color                      #1f74b8;
 
 
 @def phoneLandscape                      url('static/images/phoneLandscape.png');
@@ -73,4 +73,4 @@
 @def navigationbarLandscape              url('static/images/navigationbarLandscape.png');
 
 @def project-background                  url('static/images/toolbarBG.png');
-@def row-highlight                       #fff6c3;
+@def row-highlight                       #fdf0db;

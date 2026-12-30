@@ -3020,13 +3020,15 @@ public class Ode implements EntryPoint {
 
     @Source({
       "com/google/appinventor/client/style/neo/lightNeo.css",
-      "com/google/appinventor/client/style/neo/neo.css"
+      "com/google/appinventor/client/style/neo/neo.css",
+      "com/google/appinventor/client/style/neo/superteacher.css"
     })
     Style stylemodernLight();
 
     @Source({
       "com/google/appinventor/client/style/neo/darkNeo.css",
-      "com/google/appinventor/client/style/neo/neo.css"
+      "com/google/appinventor/client/style/neo/neo.css",
+      "com/google/appinventor/client/style/neo/superteacher.css"
     })
     Style stylemodernDark();
 

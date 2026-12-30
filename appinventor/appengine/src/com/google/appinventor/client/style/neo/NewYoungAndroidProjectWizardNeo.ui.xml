@@ -32,7 +32,7 @@ to do that in the future. -->
         <e:YoungAndroidThemeChoicePropertyEditor ui:field="themeEditor"/>
       </g:FlowPanel>
       <g:FlowPanel styleName="buttonRow">
-        <g:Button ui:field='cancelButton' text='{messages.cancelButton}'/>
+        <g:Button ui:field='cancelButton' addStyleNames="st-second" text='{messages.cancelButton}'/>
         <g:Button ui:field='addButton' text='{messages.okButton}'/>
       </g:FlowPanel>
     </g:FlowPanel>
